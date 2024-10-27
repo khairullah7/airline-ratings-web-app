@@ -47,7 +47,7 @@ nav {
 }
 
 main {
-    max-width: 800px;
+    max-width: 1000px;
     width: 90%;
     margin: 20px auto;
     background-color: #f0f4f8;
@@ -59,3 +59,89 @@ main {
 body {
     background-color: #e6f2ff;
 }
+
+.front {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-bottom: 30px;
+    padding: 20px;
+    height: 450px;
+}
+
+.explore {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-top:  30px;
+    margin-bottom: 30px;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 20px;
+}
+
+.gridphoto {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 30px;
+}
+  
+  #one,
+  #two,
+  #three,
+  #four {
+    color: white;
+    background-position: center;
+    background-size: cover;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 10%;
+  }
+  
+  .gridphoto > div {
+    height: 250px;
+    width: 200px;
+    padding: 10px;
+  }
+  
+  
+  #one {
+    background-image: url("../img/airlines.jpeg");
+  }
+  
+  #two {
+    background-image: url("../img/airports.jpg");
+  }
+  
+  #three {
+    background-image: url("../img/cabin.jpeg");
+  }
+
+  #title-front {
+    font-size: 30px;
+    font-weight: bold;
+  }
+
+  #front-button {
+    border: none;
+    color:#0077B6;
+    height: 40px;
+    width: 80px;
+    background-color: white;
+    font-weight: bold;
+  }
+
+  #front-button:hover {
+    background-color: transparent;
+    border: 1px solid #0077B6;
+  }
+  
