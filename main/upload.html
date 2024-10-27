@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Review - Airline Ratings Web App</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/upload.css">
+</head>
+<body>
+    <header>
+        <h1>Upload Review</h1>
+        <nav>
+            <ul class="menu">
+                <li><a href="proposal.html">Home</a></li>
+                <li><a href="upload.html">Upload Review</a></li>
+                <li><a href="browse.html">Browse Reviews</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Submit a Review</h2>
+            <form class="review-form" action="confirmation.html" method="GET">
+                <div class="form-group">
+                    <label for="airline">Choose an Airline:</label>
+                    <select id="airline" name="airline">
+                        <option value="american">American Airlines</option>
+                        <option value="delta">Delta Airlines</option>
+                        <option value="united">United Airlines</option>
+                        <option value="southwest">Southwest Airlines</option>
+                        <option value="alaska">Alaska Airlines</option>
+                        <option value="hawaiian">Hawaiian Airlines</option>
+                        <option value="spirit">Spirit</option>
+                        <option value="frontier">Frontier</option>
+                        <option value="jetblue">JetBlue</option>
+                        <option value="allegiant">Allegiant</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cabin-crew">Cabin Crew:</label>
+                    <div class="star-rating">
+                        <input type="radio" name="cabin-crew" value="5" id="cabin-crew-5"><label for="cabin-crew-5">★</label>
+                        <input type="radio" name="cabin-crew" value="4" id="cabin-crew-4"><label for="cabin-crew-4">★</label>
+                        <input type="radio" name="cabin-crew" value="3" id="cabin-crew-3"><label for="cabin-crew-3">★</label>
+                        <input type="radio" name="cabin-crew" value="2" id="cabin-crew-2"><label for="cabin-crew-2">★</label>
+                        <input type="radio" name="cabin-crew" value="1" id="cabin-crew-1"><label for="cabin-crew-1">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="meal-snacks">Meal and Snacks:</label>
+                    <div class="star-rating">
+                        <input type="radio" name="meal-snacks" value="5" id="meal-snacks-5"><label for="meal-snacks-5">★</label>
+                        <input type="radio" name="meal-snacks" value="4" id="meal-snacks-4"><label for="meal-snacks-4">★</label>
+                        <input type="radio" name="meal-snacks" value="3" id="meal-snacks-3"><label for="meal-snacks-3">★</label>
+                        <input type="radio" name="meal-snacks" value="2" id="meal-snacks-2"><label for="meal-snacks-2">★</label>
+                        <input type="radio" name="meal-snacks" value="1" id="meal-snacks-1"><label for="meal-snacks-1">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cabin-comfort">Cabin and Seat Comfort:</label>
+                    <div class="star-rating">
+                        <input type="radio" name="cabin-comfort" value="5" id="cabin-comfort-5"><label for="cabin-comfort-5">★</label>
+                        <input type="radio" name="cabin-comfort" value="4" id="cabin-comfort-4"><label for="cabin-comfort-4">★</label>
+                        <input type="radio" name="cabin-comfort" value="3" id="cabin-comfort-3"><label for="cabin-comfort-3">★</label>
+                        <input type="radio" name="cabin-comfort" value="2" id="cabin-comfort-2"><label for="cabin-comfort-2">★</label>
+                        <input type="radio" name="cabin-comfort" value="1" id="cabin-comfort-1"><label for="cabin-comfort-1">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="inflight-entertainment">In-flight Entertainment:</label>
+                    <div class="star-rating">
+                        <input type="radio" name="inflight-entertainment" value="5" id="inflight-entertainment-5"><label for="inflight-entertainment-5">★</label>
+                        <input type="radio" name="inflight-entertainment" value="4" id="inflight-entertainment-4"><label for="inflight-entertainment-4">★</label>
+                        <input type="radio" name="inflight-entertainment" value="3" id="inflight-entertainment-3"><label for="inflight-entertainment-3">★</label>
+                        <input type="radio" name="inflight-entertainment" value="2" id="inflight-entertainment-2"><label for="inflight-entertainment-2">★</label>
+                        <input type="radio" name="inflight-entertainment" value="1" id="inflight-entertainment-1"><label for="inflight-entertainment-1">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="comments">Additional Comments:</label>
+                    <textarea id="comments" name="comments" rows="4"></textarea>
+                </div>
+                <div class="form-group submit-group">
+                    <button type="submit">Submit Review</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
