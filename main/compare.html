@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Comparison - Airline Ratings Website</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/compare.css">
+</head>
+<body>
+    <header>
+        <h1>Airline Comparison</h1>
+        <nav>
+            <ul class="menu">
+                <li><a href="proposal.html">Home</a></li>
+                <li><a href="upload.html">Upload Review</a></li>
+                <li><a href="browse.html">Browse Reviews</a></li>
+                <li><a href="compare.html">Compare</a></li>
+            </ul>
+        </nav>
+   </header>
+   <main class="compare">
+    <div class="airline">
+        <div class="airline-card">
+            <form method="GET">
+                <div class="form-group">
+                    <label for="airline">Choose an Airline:</label>
+                    <select id="airline" name="airline">
+                        <option value="american">American Airlines</option>
+                        <option value="delta">Delta Airlines</option>
+                        <option value="united">United Airlines</option>
+                        <option value="southwest">Southwest Airlines</option>
+                        <option value="alaska">Alaska Airlines</option>
+                        <option value="hawaiian">Hawaiian Airlines</option>
+                        <option value="spirit">Spirit</option>
+                        <option value="frontier">Frontier</option>
+                        <option value="jetblue">JetBlue</option>
+                        <option value="allegiant">Allegiant</option>
+                    </select>
+                    </div>
+            <div class="logo-box">
+                <img src="img/american.jpg" alt="American Airlines Logo" class="airline-logo">
+            </div>
+            <div class="airline-review">
+                <h2>American Airlines</h3>
+                    <p><strong>Cabin Crew:</strong> 
+                        <span class="star-rating">★★★★☆</span>
+                    </p>
+                    <p><strong>Meal and Snacks:</strong> 
+                        <span class="star-rating">★★★☆☆</span>
+                    </p>
+                    <p><strong>Cabin and Seat Comfort:</strong> 
+                        <span class="star-rating">★★★☆☆</span>
+                    </p>
+                    <p><strong>In-flight Entertainment:</strong> 
+                        <span class="star-rating">★★★★☆</span>
+                    </p>
+                    <details>
+                        <summary>More Info</summary>
+                        <p>Flight was very comfortable.</p>
+                    </details>
+            </div>
+        </div>
+    </div>
+
+    <div class="airline">
+        <div class="airline-card">
+            <form method="GET">
+                <div class="form-group">
+                    <label for="airline">Choose an Airline:</label>
+                    <select id="airline" name="airline">
+                        <option value="american">American Airlines</option>
+                        <option value="delta">Delta Airlines</option>
+                        <option value="united">United Airlines</option>
+                        <option value="southwest">Southwest Airlines</option>
+                        <option value="alaska">Alaska Airlines</option>
+                        <option value="hawaiian">Hawaiian Airlines</option>
+                        <option value="spirit">Spirit</option>
+                        <option value="frontier">Frontier</option>
+                        <option value="jetblue">JetBlue</option>
+                        <option value="allegiant">Allegiant</option>
+                    </select>
+                    </div>
+            <div class="logo-box">
+                <img src="img/delta.png" alt="American Airlines Logo" class="airline-logo">
+            </div>
+            <div class="airline-review">
+                <h3>Delta Airlines</h3>
+                        <p><strong>Cabin Crew:</strong> 
+                            <span class="star-rating">★★★★★</span>
+                        </p>
+                        <p><strong>Meal and Snacks:</strong> 
+                            <span class="star-rating">★★★★☆</span>
+                        </p>
+                        <p><strong>Cabin and Seat Comfort:</strong> 
+                            <span class="star-rating">★★★★☆</span>
+                        </p>
+                        <p><strong>In-flight Entertainment:</strong> 
+                            <span class="star-rating">★★★☆☆</span>
+                        </p>
+                        <details>
+                            <summary>More Info</summary>
+                            <p>Two nice short flights</p>
+                        </details>
+            </div>
+        </div>
+    </div>
+   </main>
+</body>
+</html>

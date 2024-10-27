@@ -1,0 +1,43 @@
+.airline {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.airline-review, .airline-card {
+    border: 1px solid #ccc; 
+    border-radius: 8px; 
+    padding: 20px;
+    margin: 10px;
+    background-color: white; 
+    width: 100%; 
+    max-width: 600px; 
+}
+
+.star-rating {
+    color: #f5c518;
+    font-size: 18px;
+}
+
+.airline-logo {
+    width: 400px;
+    height: auto;
+}
+
+.logo-box {
+    display: flex;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .airline {
+        flex-direction: row; 
+        justify-content: center;
+    }
+
+    .airline-review, .airline-card {
+        width: 50%; 
+        flex-grow: 1;
+    }
+}
