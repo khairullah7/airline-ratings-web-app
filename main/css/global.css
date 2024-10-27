@@ -1,7 +1,11 @@
 body {
     font-family: "Inter", "Helvetica", sans-serif;
-    background-image: url(../img/background.webp);
-    margin: 0;
+    /* background-image: url(../img/background.webp); */
+    background: #FFF5EC;
+    background: linear-gradient(135deg, #FFF5EC, #6BB1D3);
+    background-repeat: no-repeat; 
+    background-size: cover;
+    margin: 0; 
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -10,14 +14,13 @@ body {
 
 header {
     width: 100%;
-    background-color: #0077B6;
+    background-color: rgba(27, 64, 177, 0.8);
     padding: 20px 0;
     text-align: center;
     color: white;
 }
 
 nav {
-    background-color: #0077B6;
     width: 100%;
 }
 
