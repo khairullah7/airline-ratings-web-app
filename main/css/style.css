@@ -304,22 +304,32 @@ details summary {
 details[open] summary {
     color: #03045E;
 }
-
-.airline {
+.compare {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-.airline-review, .airline-card {
-    border: 1px solid #ccc; 
-    border-radius: 8px; 
+.airline {
+    display: flex; 
+    justify-content: center; 
+    margin: 10px; 
+}
+
+.airline-card {
+    border: 1px solid #ccc;
+    background-color: white;
+    border-radius: 8px;
     padding: 20px;
     margin: 10px;
-    background-color: white; 
     width: 100%; 
     max-width: 600px; 
+}
+
+.star-rating {
+    color: #f5c518;
+    font-size: 18px;
 }
 
 .airline-logo {
@@ -338,22 +348,8 @@ details[open] summary {
         justify-content: center;
     }
 
-    .airline-review, .airline-card {
+    .airline-card {
         width: 50%; 
         flex-grow: 1;
-    }
-
-    .card-container {
-        justify-content: flex-start; 
-        gap: 20px; 
-    }
-
-    .card {
-        flex: 1 1 250px; 
-        max-width: 300px; 
-    }
-
-    .card-title {
-        font-size: 1.5rem;
     }
 }
