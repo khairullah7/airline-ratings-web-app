@@ -1,5 +1,19 @@
 # React + Vite
 
+Install Dependencies
+```npm install```
+
+Install React Router
+```npm install react-router-dom```
+
+Start Dev Server
+```npm run dev```
+
+View App
+```http://localhost:5173/```
+
+____
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
