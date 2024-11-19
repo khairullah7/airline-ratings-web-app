@@ -1,0 +1,28 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import Home from './components/Home';
+import Explore from './components/Explore';
+import Browse from './components/Browse';
+import Compare from './components/Compare';
+import Upload from './components/Upload';
+import Confirmation from './components/Confirmation';
+
+function App() {
+  return (
+    <Router>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/explore" element={<Explore />} />
+        <Route path="/browse" element={<Browse />} />
+        <Route path="/compare" element={<Compare />} />
+        <Route path="/upload" element={<Upload />} />
+        <Route path="/confirmation" element={<Confirmation />} />
+      </Routes>
+      <Footer />
+    </Router>
+  );
+}
+
+export default App;
