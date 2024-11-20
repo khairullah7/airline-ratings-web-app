@@ -1,19 +1,29 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100%;
+}
+
 body {
     font-family: "Inter", "Helvetica", sans-serif;
     background: linear-gradient(135deg, #FFF5EC, #6BB1D3);
-    background-repeat: no-repeat; 
+    background-repeat: no-repeat;
     background-size: cover;
-    margin: 0; 
-    padding: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
+    min-height: 100vh;
 }
 
 header {
     width: 100%;
     background-color: rgba(27, 64, 177, 0.8);
-    padding: 20px 0;
+    padding: 1rem 0;
     text-align: center;
     color: white;
 }
@@ -24,6 +34,7 @@ nav {
 
 .menu {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     list-style-type: none;
     padding: 0;
@@ -31,14 +42,14 @@ nav {
 }
 
 .menu li {
-    margin: 0 15px;
+    margin: 0.5rem;
 }
 
 .menu li a {
     text-decoration: none;
     color: white;
     font-weight: bold;
-    padding: 10px 20px;
+    padding: 0.625rem 1.25rem;
     display: block;
 }
 
@@ -48,11 +59,11 @@ nav {
 }
 
 main {
-    max-width: 1000px;
-    width: 90%;
-    margin: 20px auto;
+    width: 95%;
+    max-width: 1200px;
+    margin: 1.25rem auto;
     background-color: #f0f4f8;
-    padding: 20px;
+    padding: 1.25rem;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -61,16 +72,16 @@ main {
     display: flex;
     align-items: center;
     flex-direction: column;
-    margin: 30px 0;
-    padding: 20px;
+    margin: 1.875rem 0;
+    padding: 1.25rem;
 }
 
 .gridphoto {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    gap: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.875rem;
+    width: 100%;
+    padding: 1rem;
 }
 
 .gridphoto > div {
@@ -78,23 +89,25 @@ main {
     background-position: center;
     background-size: cover;
     font-weight: bold;
-    font-size: 20px;
+    font-size: 1.25rem;
     border-radius: 10%;
     height: 250px;
-    width: 200px;
-    padding: 10px;
+    padding: 0.625rem;
+    margin: auto;
+    width: 100%;
+    max-width: 300px;
 }
 
-#one { background-image: url("../img/airlines.jpeg"); }
-#two { background-image: url("../img/airports.jpg"); }
-#three { background-image: url("../img/cabin.jpeg"); }
+.photo-airlines { background-image: url("../img/airlines.jpeg"); }
+.photo-airports { background-image: url("../img/airports.jpg"); }
+.photo-cabin { background-image: url("../img/cabin.jpeg"); }
 
-#title-front {
+.title-front {
     font-size: 30px;
     font-weight: bold;
 }
 
-#front-button {
+.front-button {
     border: none;
     color: #0077B6;
     height: 40px;
@@ -103,37 +116,24 @@ main {
     font-weight: bold;
 }
 
-#front-button:hover {
+.front-button:hover {
     background-color: transparent;
     border: 1px solid #0077B6;
 }
 
-footer {
-    width: 100%;
-    background-color: #1B2838; 
-    color: #FFF5EC; 
-    padding: 20px;
-    text-align: left;
-    font-size: 1rem;
-}
-
 .card-container {
-    margin: 20px;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    align-items: stretch;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
     width: 100%;
+    padding: 1.25rem;
 }
 
 .card {
-    margin: 20px 0;
-    width: 305px;
+    width: 100%;
     border: 1px solid #ccc;
     border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: box-shadow 0.3s ease;
 }
 
@@ -143,13 +143,17 @@ footer {
 
 .card img {
     width: 100%;
+    height: 200px;
+    object-fit: cover;
     border-radius: 10px 10px 0 0;
-    max-height: 120px;
 }
 
-.card-body {
-    padding: 20px;
-    max-height: 160px;
+.compare {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    width: 100%;
 }
 
 .card-title {
@@ -283,84 +287,109 @@ details[open] summary {
     color: #03045E;
 }
 
-.compare {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    gap: 20px;
-    padding: 20px;
-  }
-  
-  .airline {
-    flex: 1 1 45%;
+.airline {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-  }
-  
-  .airline select {
-    margin-bottom: 10px;
-    padding: 10px;
-    font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-  }
-  
-  .airline-card {
+    gap: 0.625rem;
+}
+
+.airline-card {
     background-color: white;
     border: 1px solid #ccc;
     border-radius: 8px;
-    padding: 20px;
-    max-width: 400px;
+    padding: 1.25rem;
+    width: 100%;
     text-align: center;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
-  
-  .logo-box img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-  }
-  
+}
 
 .airline-logo {
-    width: 400px;
+    width: 100%;
+    max-width: 300px;
     height: auto;
 }
 
+.review-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1rem;
+}
+
+.reviews-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    padding: 1rem;
+}
+
+footer {
+    width: 100%;
+    background-color: #1B2838;
+    color: #FFF5EC;
+    padding: 1.25rem;
+    text-align: left;
+    font-size: 1rem;
+    margin-top: auto;
+}
 
 @media (min-width: 768px) {
     .compare {
-        flex-direction: row; 
-        justify-content: center;
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .airline-card {
-        width: 50%; 
-        flex-grow: 1;
+    .review-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .submit-group {
+        grid-column: span 2;
+    }
+}
+
+@media (min-width: 992px) {
+    main {
+        width: 90%;
+    }
+
+    .gridphoto {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card-container {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+@media (min-width: 1200px) {
+    main {
+        width: 85%;
+        max-width: 1400px;
+    }
+
+    .compare {
+        gap: 2rem;
+    }
+
+    .reviews-dashboard {
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
     }
 }
 
 .filters {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    gap: 10px;
-  }
-  
-  .filters input {
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+}
+
+.filters input,
+.filters select {
     flex: 1;
-    padding: 10px;
-    font-size: 14px;
+    min-width: 200px;
+    padding: 0.625rem;
+    font-size: 0.875rem;
     border: 1px solid #ccc;
     border-radius: 5px;
-  }
-  
-  .filters select {
-    padding: 10px;
-    font-size: 14px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-  }
+}

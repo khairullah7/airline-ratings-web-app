@@ -2,19 +2,19 @@ function Home() {
     return (
       <main>
         <section className="front">
-          <h1 id="title-front">Welcome to Airlines Rating</h1>
+          <h1 class="title-front">Welcome to Airlines Rating</h1>
           <h3>Find Your Favorite Airlines</h3>
           <a href="/explore">
-            <button id="front-button">Airlines</button>
+            <button class="front-button">Airlines</button>
           </a>
         </section>
   
         <section className="explore">
           <h2>✈️ Explore ✈️</h2>
           <section className="gridphoto">
-            <div id="one">Browse Airlines</div>
-            <div id="two">Compare</div>
-            <div id="three">Reviews</div>
+            <div class= "photo-airlines">Browse Airlines</div>
+            <div class="photo-airports">Compare</div>
+            <div class="photo-cabin">Reviews</div>
           </section>
         </section>
   
