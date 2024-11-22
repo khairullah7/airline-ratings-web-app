@@ -2,13 +2,6 @@
     box-sizing: border-box;
 }
 
-html, body {
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-    width: 100%;
-}
-
 body {
     font-family: "Inter", "Helvetica", sans-serif;
     background: linear-gradient(135deg, #FFF5EC, #6BB1D3);
@@ -18,6 +11,10 @@ body {
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100%;
 }
 
 header {
@@ -32,7 +29,7 @@ nav {
     width: 100%;
 }
 
-.menu {
+.navBar {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -41,11 +38,11 @@ nav {
     margin: 0;
 }
 
-.menu li {
+.navBar li {
     margin: 0.5rem;
 }
 
-.menu li a {
+.navBar li a {
     text-decoration: none;
     color: white;
     font-weight: bold;
@@ -53,10 +50,52 @@ nav {
     display: block;
 }
 
-.menu li a:hover {
+.navBar li a:hover {
     background-color: #03045E;
     border-radius: 5px;
 }
+
+.mobileMenu {
+    display: none; 
+    position: absolute; 
+    top: 100%;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+.mobileMenuOn li {
+    margin: 0.5rem; 
+  }
+
+.mobileMenuOn li a {
+    text-decoration: none; 
+    color: white; 
+    font-weight: bold; 
+    padding: 0.625rem 1.25rem; 
+    display: block; 
+    transition: background-color 0.3s ease; 
+}
+  
+.mobileMenuOn li a:hover {
+    background-color: #03045E; 
+    border-radius: 5px; 
+}
+  
+.mobileMenuOn {
+    display: flex;
+    flex-direction: column; 
+}
+  
+.hamburger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    background-image: url('../public/img/hamburger.svg');
+    width: 1.5rem;
+    height: 1.5rem;
+} 
 
 main {
     width: 95%;
