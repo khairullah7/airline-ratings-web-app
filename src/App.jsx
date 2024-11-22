@@ -7,6 +7,8 @@ import Browse from './components/Browse';
 import Compare from './components/Compare';
 import Upload from './components/Upload';
 import Confirmation from './components/Confirmation';
+import AirlineDetails from './components/AirlineDetails'; // New import
+
 
 function App() {
   return (
@@ -19,6 +21,7 @@ function App() {
         <Route path="/compare" element={<Compare />} />
         <Route path="/upload" element={<Upload />} />
         <Route path="/confirmation" element={<Confirmation />} />
+        <Route path="/airline/:name" element={<AirlineDetails />} /> {/* New route */}
       </Routes>
       <Footer />
     </Router>
