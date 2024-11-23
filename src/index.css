@@ -107,12 +107,33 @@ main {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.front, .explore, .about {
+.explore, .about {
     display: flex;
     align-items: center;
     flex-direction: column;
     margin: 1.875rem 0;
     padding: 1.25rem;
+}
+
+.front {
+    height: 480px;
+    width: auto;
+    background-image: url('../public/img/backairport.jpg');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* margin: 1.875rem 0; */
+    padding: 50px;
+    color: rgb(7, 59, 82);
+}
+
+.explore {
+    height: 400px;
+    padding: 30px;
 }
 
 .gridphoto {
@@ -123,18 +144,35 @@ main {
     padding: 1rem;
 }
 
-.gridphoto > div {
+/* .gridphoto > div {
     color: white;
     background-position: center;
     background-size: cover;
     font-weight: bold;
     font-size: 1.25rem;
     border-radius: 10%;
-    height: 250px;
+    height: 500px;
     padding: 0.625rem;
     margin: auto;
     width: 100%;
     max-width: 300px;
+} */
+
+.photo-airlines:hover, .photo-airports:hover, .photo-cabin:hover{
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+}
+
+.photo-airlines, .photo-airports, .photo-cabin {
+    background-position: center;
+    background-size: cover;
+    font-weight: bold;
+    height: 300px;
+    font-size: 1.25rem;
+    border-radius: 10%;
+    padding: 0.625rem;
+    margin: auto;
+    width: 300px
 }
 
 .photo-airlines { 
@@ -460,7 +498,7 @@ footer {
 
 @media (min-width: 1200px) {
     main {
-        width: 85%;
+        width: 97%;
         max-width: 1400px;
     }
 
@@ -492,4 +530,11 @@ footer {
 
 #root {
     width: 100%;
+}
+
+.linkhome {
+    color: white;
+    text-decoration: none; 
+    font-weight: bold;
+    font-size: 20px;
 }

@@ -2,7 +2,7 @@ function Home() {
     return (
       <main>
         <section className="front">
-          <h1 class="title-front">Welcome to Airlines Rating</h1>
+          <h1 class="title-front">Welcome to Airline Ratings</h1>
           <h3>Find Your Favorite Airlines</h3>
           <a href="/explore">
             <button class="front-button">Airlines</button>
@@ -12,9 +12,15 @@ function Home() {
         <section className="explore">
           <h2>✈️ Explore ✈️</h2>
           <section className="gridphoto">
-            <div class= "photo-airlines">Browse Airlines</div>
-            <div class="photo-airports">Compare</div>
-            <div class="photo-cabin">Reviews</div>
+            <a href="/explore" class="linkhome">
+              <div class="photo-airlines">Browse Airlines</div>
+            </a>
+            <a href="/compare" class="linkhome">
+              <div class="photo-airports">Compare</div>
+            </a>
+            <a href="/browse" class="linkhome">
+              <div class="photo-cabin">Reviews</div>
+            </a>
           </section>
         </section>
   
