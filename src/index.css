@@ -455,7 +455,7 @@ footer {
   
   @media (max-width: 480px) {
     .card {
-      width: 100%; /* Full width cards on very small screens */
+      width: 100%; 
     }
   }
   

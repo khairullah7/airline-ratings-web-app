@@ -21,7 +21,7 @@ function App() {
         <Route path="/compare" element={<Compare />} />
         <Route path="/upload" element={<Upload />} />
         <Route path="/confirmation" element={<Confirmation />} />
-        <Route path="/airline/:name" element={<AirlineDetails />} /> {/* New route */}
+        <Route path="/airline/:name" element={<AirlineDetails />} /> 
       </Routes>
       <Footer />
     </Router>

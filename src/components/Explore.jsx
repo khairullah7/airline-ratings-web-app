@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'; // Import Link component
+import { Link } from 'react-router-dom'; 
 import AirlineCard from './AirlineCard';
+import AirlineDetails from './AirlineDetails'
 
 function Explore() {
   const airlines = [
