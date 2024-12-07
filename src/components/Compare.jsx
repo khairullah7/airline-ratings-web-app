@@ -5,6 +5,12 @@ const airlines = [
   { id: 'delta', name: 'Delta Airlines', img: '/img/delta.png', ratings: ['★★★★★', '★★★★☆', '★★★★☆', '★★★☆☆'] },
   { id: 'alaska', name: 'Alaska Airlines', img: '/img/alaska.jpg', ratings: ['★★★★☆', '★★★★☆', '★★★★☆', '★★★★☆'] },
   { id: 'united', name: 'United Airlines', img: '/img/united.png', ratings: ['★★★☆☆', '★★★☆☆', '★★★☆☆', '★★★☆☆'] },
+  { id: 'allegiant', name: 'Allegiant Airlines', img: '/img/allegiant.png', ratings: ['★★★☆☆', '★★☆☆☆', '★★☆☆☆', '★★★☆☆'] },
+  { id: 'frontier', name: 'Frontier Airlines', img: '/img/frontier.png', ratings: ['★★☆☆☆', '★★☆☆☆', '★★☆☆☆', '★★☆☆☆'] },
+  { id: 'hawaiian', name: 'Hawaiian Airlines', img: '/img/hawaiian.png', ratings: ['★★★★☆', '★★★★☆', '★★★★★', '★★★★★'] },
+  { id: 'jetblue', name: 'JetBlue Airlines', img: '/img/jetblue.png', ratings: ['★★★★☆', '★★★★☆', '★★★★☆', '★★★★☆'] },
+  { id: 'southwest', name: 'Southwest Airlines', img: '/img/southwest.png', ratings: ['★★★★☆', '★★★★☆', '★★★★☆', '★★★★☆'] },
+  { id: 'spirit', name: 'Spirit Airlines', img: '/img/spirit.png', ratings: ['★★☆☆☆', '★★☆☆☆', '★★☆☆☆', '★★☆☆☆'] },
 ];
 
 function Compare() {
@@ -14,12 +20,23 @@ function Compare() {
   const handleChange1 = (e) => setSelectedAirline1(e.target.value);
   const handleChange2 = (e) => setSelectedAirline2(e.target.value);
 
+  const calculateAverageRating = (ratings) => {
+    const starToValue = (stars) => stars.split('★').length - 1 + (stars.includes('☆') ? -0.5 : 0);
+    return ratings.reduce((sum, rating) => sum + starToValue(rating), 0) / ratings.length;
+  };
+
   const airline1 = airlines.find((airline) => airline.id === selectedAirline1);
   const airline2 = airlines.find((airline) => airline.id === selectedAirline2);
 
+  const avgRating1 = calculateAverageRating(airline1.ratings);
+  const avgRating2 = calculateAverageRating(airline2.ratings);
+
+  const winnerClass1 = avgRating1 > avgRating2 ? 'winner' : '';
+  const winnerClass2 = avgRating2 > avgRating1 ? 'winner' : '';
+
   return (
     <main className="compare">
-      <div className="airline">
+      <div className={`airline ${winnerClass1}`}>
         <select value={selectedAirline1} onChange={handleChange1}>
           {airlines.map((airline) => (
             <option key={airline.id} value={airline.id}>
@@ -45,11 +62,12 @@ function Compare() {
             <p>
               <strong>In-flight Entertainment:</strong> <span className="star-rating">{airline1.ratings[3]}</span>
             </p>
+            <p><strong>Average Rating:</strong> {avgRating1.toFixed(2)}</p>
           </div>
         </div>
       </div>
 
-      <div className="airline">
+      <div className={`airline ${winnerClass2}`}>
         <select value={selectedAirline2} onChange={handleChange2}>
           {airlines.map((airline) => (
             <option key={airline.id} value={airline.id}>
@@ -75,6 +93,7 @@ function Compare() {
             <p>
               <strong>In-flight Entertainment:</strong> <span className="star-rating">{airline2.ratings[3]}</span>
             </p>
+            <p><strong>Average Rating:</strong> {avgRating2.toFixed(2)}</p>
           </div>
         </div>
       </div>

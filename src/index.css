@@ -614,3 +614,10 @@ footer {
     height: 350px;
     border-radius: 10px;
 }
+
+.winner {
+    border: 3px solid gold;
+    box-shadow: 0 0 15px gold;
+    background-color: #fffbea;
+  }
+  
