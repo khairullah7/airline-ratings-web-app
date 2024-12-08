@@ -4,6 +4,13 @@ import ControlledCarousel from './Carousel';
 function Home() {
   return (
     <main>
+      <section className="front">
+        <h1 className="title-front">Welcome to Airline Ratings</h1>
+        <h3><i>Find Your Favorite Airlines</i></h3>
+      </section>
+
+      <hr className="section-divider" />
+        
       <section className="carousel-container">
         <ControlledCarousel />
       </section>
