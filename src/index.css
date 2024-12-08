@@ -141,14 +141,6 @@ main {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* .explore, .about {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    margin: 1.875rem 0;
-    padding: 1.25rem;
-} */
-
 .front {
     height: 480px;
     width: auto;
@@ -166,13 +158,15 @@ main {
 }
 
 .explore {
-    height: 400px;
+    min-height: 400px;
+    height: auto;
     padding: 30px;
     display: flex;
     align-items: center;
     flex-direction: column;
     margin: 1.875rem 0;
     padding: 1.25rem;
+    margin-bottom: 2rem;
 
 }
 
@@ -674,6 +668,7 @@ footer {
     align-items: center;
     margin: 2rem 0;
     padding: 2rem;
+    margin-top: 2rem;
 }
 
 .about-content {
@@ -703,6 +698,20 @@ footer {
     height: 350px;
     border-radius: 10px;
 }
+
+@media (max-width: 480px) {
+    .about-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    .explore {
+        margin-bottom: 1.5rem; /* Prevent overlap */
+    }
+    .about {
+        margin-top: 1.5rem; /* Prevent overlap */
+    }
+}
+
 
 .winner {
     border: 3px solid gold;
