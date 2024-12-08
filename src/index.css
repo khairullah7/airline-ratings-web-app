@@ -743,3 +743,17 @@ footer {
     box-shadow: 0 0 15px gold;
     background-color: #fffbea;
 }
+
+.carousel-item img {
+    width: 100%;       
+    height: 400px;
+    object-fit: cover;
+  }
+
+.section-divider {
+    margin: 40px auto;
+    width: 50%;
+    border: none;
+    border-top: 2px solid #ccc;
+}  
+  

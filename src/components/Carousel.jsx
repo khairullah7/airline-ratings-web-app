@@ -1,44 +1,60 @@
-import { useState } from 'react';
-import Carousel from 'react-bootstrap/Carousel';
-import ExampleCarouselImage from './ExampleCarouselImage'; // Adjust path if necessary
+import React, { useState } from 'react';
+import { Carousel } from 'react-bootstrap';
 
 function ControlledCarousel() {
-    const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(0);
 
-    const handleSelect = (selectedIndex) => {
-        setIndex(selectedIndex);
-    };
+  const handleSelect = (selectedIndex, e) => {
+    setIndex(selectedIndex);
+  };
 
-    return (
-        <Carousel activeIndex={index} onSelect={handleSelect}>
-            <Carousel.Item>
-                <ExampleCarouselImage text="First slide" />
-                <Carousel.Caption>
-                    <h1 class="title-front">Welcome to Airline Ratings</h1>
-                    <h3>Find Your Favorite Airlines</h3>
-                    <a href="/explore">
-                        <button class="front-button">Airlines</button>
-                    </a>
-                </Carousel.Caption>
-            </Carousel.Item>
-            <Carousel.Item>
-                <ExampleCarouselImage text="Second slide" />
-                <Carousel.Caption>
-                    <h3>Second slide label</h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                </Carousel.Caption>
-            </Carousel.Item>
-            <Carousel.Item>
-                <ExampleCarouselImage text="Third slide" />
-                <Carousel.Caption>
-                    <h3>Third slide label</h3>
-                    <p>
-                        Praesent commodo cursus magna, vel scelerisque nisl consectetur.
-                    </p>
-                </Carousel.Caption>
-            </Carousel.Item>
-        </Carousel>
-    );
+  return (
+    <Carousel activeIndex={index} onSelect={handleSelect} interval={null}>
+      
+      {/* Browse Airlines Slide */}
+      <Carousel.Item>
+        <a href="/explore" style={{ display: 'block' }}>
+          <img
+            className="d-block w-100"
+            src="/img/airlines.jpeg"
+            alt="Browse Airlines"
+          />
+          <Carousel.Caption>
+            <h3>Browse Airlines</h3>
+          </Carousel.Caption>
+        </a>
+      </Carousel.Item>
+
+      {/* Compare Slide */}
+      <Carousel.Item>
+        <a href="/compare" style={{ display: 'block' }}>
+          <img
+            className="d-block w-100"
+            src="/img/airports.jpg"
+            alt="Compare"
+          />
+          <Carousel.Caption>
+            <h3>Compare</h3>
+          </Carousel.Caption>
+        </a>
+      </Carousel.Item>
+
+      {/* Reviews Slide */}
+      <Carousel.Item>
+        <a href="/browse" style={{ display: 'block' }}>
+          <img
+            className="d-block w-100"
+            src="/img/cabin.jpeg"
+            alt="Reviews"
+          />
+          <Carousel.Caption>
+            <h3>Reviews</h3>
+          </Carousel.Caption>
+        </a>
+      </Carousel.Item>
+
+    </Carousel>
+  );
 }
 
 export default ControlledCarousel;
