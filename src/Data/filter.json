@@ -1,0 +1,88 @@
+{
+  "filters": [
+    {
+      "name": "Carrier Type",
+      "options": ["Ultra-Low-Cost","Low-Cost", "Legacy"]
+    },
+    {
+      "name": "Network",
+      "options": ["Regional", "National", "Global"]
+    },
+    {
+      "name": "Classes Available",
+      "options": ["Economy Only", "Economy and Premium Only", "Multi-class"]
+    }
+  ],
+  "airlines": [
+    {
+      "name": "Alaska Airlines",
+      "carrierType": "Low-Cost",
+      "network": "Regional",
+      "classes": "Economy Only",
+      "image": "img/alaska.jpg"
+    },
+    {
+      "name": "Allegiant Airlines",
+      "carrierType": "Ultra-Low-Cost",
+      "network": "Regional",
+      "classes": "Economy Only",
+      "image": "img/allegiant.png"
+    },
+    {
+      "name": "American Airlines",
+      "carrierType": "Legacy",
+      "network": "Global",
+      "classes": "Multi-class",
+      "image": "img/american.jpg"
+    },
+    {
+      "name": "Delta Airlines",
+      "carrierType": "Legacy",
+      "network": "Global",
+      "classes": "Multi-class",
+      "image": "img/delta.png"
+    },
+    {
+      "name": "Frontier Airlines",
+      "carrierType": "Ultra-Low-Cost",
+      "network": "Regional",
+      "classes": "Economy Only",
+      "image": "img/frontier.png"
+    },
+    {
+      "name": "Hawaiian Airlines",
+      "carrierType": "Low-Cost",
+      "network": "Regional",
+      "classes": "Multi-class",
+      "image": "img/hawaiian.png"
+    },
+    {
+      "name": "JetBlue Airlines",
+      "carrierType": "Low-Cost",
+      "network": "National",
+      "classes": "Economy & Premium Only",
+      "image": "img/jetblue.jpg"
+    },
+    {
+      "name": "Southwest Airlines",
+      "carrierType": "Low-Cost",
+      "network": "National",
+      "classes": "Economy Only",
+      "image": "img/southwest.png"
+    },
+    {
+      "name": "Spirit Airlines",
+      "carrierType": "Ultra-Low-Cost",
+      "network": "National",
+      "classes": "Economy Only",
+      "image": "img/spirit.png"
+    },
+    {
+      "name": "United Airlines",
+      "carrierType": "Legacy",
+      "network": "National",
+      "classes": "Multi-class",
+      "image": "img/united.png"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
 
 function AirlineDetails() {
-    const { name } = useParams(); // Get airline name from URL
+    const { name } = useParams(); 
     const airlines = [
         { name: "Alaska Airlines", img: "/img/alaska.jpg", tags: ["Low-Cost", "National", "Multi-class"], rating: { crew: 4, meals: 3, comfort: 3, entertainment: 4 }, info: "Flight was very comfortable." },
         { name: "Allegiant Airlines", img: "/img/allegiant.png", tags: ["Ultra-low-Cost", "Regional", "Economy Only"], rating: { crew: 3, meals: 2, comfort: 2, entertainment: 2 }, info: "Flight was average." },

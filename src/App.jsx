@@ -7,7 +7,9 @@ import Browse from './components/Browse';
 import Compare from './components/Compare';
 import Upload from './components/Upload';
 import Confirmation from './components/Confirmation';
-import AirlineDetails from './components/AirlineDetails'; // New import
+import AirlineDetails from './components/AirlineDetails';
+import 'bootstrap/dist/css/bootstrap.min.css';
+
 
 
 function App() {
