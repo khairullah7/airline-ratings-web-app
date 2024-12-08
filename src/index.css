@@ -383,7 +383,6 @@ main {
     grid-template-columns: 1fr;
     gap: 1.25rem;
     padding: 1.25rem;
-    /* width: 100%; */
 }
 
 .tag {
@@ -403,6 +402,35 @@ main {
     grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
+
+@media (max-width: 480px) {
+    .review-form {
+        grid-template-columns: 1fr; 
+        gap: 10px;
+        padding: 1rem; 
+    }
+
+    .form-group {
+        flex-direction: column; 
+        gap: 5px;
+    }
+
+    .star-rating {
+        font-size: 20px; 
+    }
+
+    textarea,
+    select,
+    button {
+        width: 100%; 
+        font-size: 14px; 
+    }
+
+    .submit-group {
+        grid-column: 1; 
+    }
+}
+
 
 .form-group {
     display: flex;
