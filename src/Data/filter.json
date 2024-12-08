@@ -80,7 +80,7 @@
     {
       "name": "United Airlines",
       "carrierType": "Legacy",
-      "network": "National",
+      "network": "Global",
       "classes": "Multi-class",
       "image": "img/united.png"
     }

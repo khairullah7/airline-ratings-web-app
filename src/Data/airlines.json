@@ -7,7 +7,7 @@
     {
       "name": "Allegiant Airlines",
       "img": "img/allegiant.png",
-      "tags": ["Ultra-low-Cost", "Regional", "Economy Only"]
+      "tags": ["Ultra-Low-Cost", "Regional", "Economy Only"]
     },
     {
       "name": "American Airlines",
@@ -22,7 +22,7 @@
     {
       "name": "Frontier Airlines",
       "img": "img/frontier.png",
-      "tags": ["Ultra-low-Cost", "Regional", "Economy Only"]
+      "tags": ["Ultra-Low-Cost", "Regional", "Economy Only"]
     },
     {
       "name": "Hawaiian Airlines",
@@ -42,12 +42,12 @@
     {
       "name": "Spirit Airlines",
       "img": "img/spirit.png",
-      "tags": ["Ultra-low-Cost", "National", "Economy Only"]
+      "tags": ["Ultra-Low-Cost", "National", "Economy Only"]
     },
     {
       "name": "United Airlines",
       "img": "img/united.png",
-      "tags": ["Legacy", "National", "Multi-class"]
+      "tags": ["Legacy", "Global", "Multi-class"]
     }
   ]
   

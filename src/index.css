@@ -331,21 +331,16 @@ main {
     font-size: 16px;
     cursor: pointer;
     margin-bottom: 15px;
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    display: inline-flex;
+    justify-content: center;
 }
+
 
 .search-actions {
     display: flex;
     align-items: center;
-}
-
-.filter-button {
-    background-color: #007bff;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    display: flex;
 }
 
 .filter-button:hover {
@@ -665,13 +660,15 @@ footer {
 .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.625rem;
+    gap: 1.25rem;
     margin-bottom: 1.25rem;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .filters input,
 .filters select {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 200px;
     padding: 0.625rem;
     font-size: 0.875rem;
@@ -733,10 +730,10 @@ footer {
         align-items: center;
     }
     .explore {
-        margin-bottom: 1.5rem; /* Prevent overlap */
+        margin-bottom: 1.5rem; 
     }
     .about {
-        margin-top: 1.5rem; /* Prevent overlap */
+        margin-top: 1.5rem; 
     }
 }
 
