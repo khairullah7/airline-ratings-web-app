@@ -15,21 +15,6 @@ function Home() {
         <ControlledCarousel />
       </section>
 
-      {/* <section className="explore">
-        <h2>✈️ Explore ✈️</h2>
-        <section className="gridphoto">
-          <a href="/explore" className="linkhome">
-            <div className="photo-airlines">Browse Airlines</div>
-          </a>
-          <a href="/compare" className="linkhome">
-            <div className="photo-airports">Compare</div>
-          </a>
-          <a href="/browse" className="linkhome">
-            <div className="photo-cabin">Reviews</div>
-          </a>
-        </section>
-      </section> */}
-
       <section className="about">
         <h2>About Airline Ratings</h2>
         <div className="about-content">
