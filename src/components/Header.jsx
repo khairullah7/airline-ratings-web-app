@@ -3,7 +3,6 @@ import MobileMenu from './MobileMenu';
 import { useScreenSize } from './useScreenSize';
 
 function Header() {
-  console.log("Header component rendered");
   const isMobile = useScreenSize();
 
   return (

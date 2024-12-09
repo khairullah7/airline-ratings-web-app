@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ReviewForm from './ReviewForm';
+import { getDatabase, ref, push } from 'firebase/database'; 
 
 function Upload({ setReviews }) {
   const [formData, setFormData] = useState({
@@ -13,6 +14,16 @@ function Upload({ setReviews }) {
   });
 
   const navigate = useNavigate();
+
+  const saveReviewToFirebase = (newReview) => {
+    const db = getDatabase();
+    const reviewsRef = ref(db, 'reviews');
+    push(reviewsRef, newReview)
+      .catch((error) => {
+        console.error('Error saving review:', error);
+        alert('There was an error saving your review. Please try again later.');
+      });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -35,6 +46,8 @@ function Upload({ setReviews }) {
       seatComfort: Number(formData.seatComfort),
       entertainment: Number(formData.entertainment),
     };
+
+    saveReviewToFirebase(newReview);
 
     setReviews((prevReviews) => [...prevReviews, newReview]);
 

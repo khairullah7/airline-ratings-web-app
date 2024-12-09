@@ -1,5 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { useState } from 'react'; 
+import { useState, useEffect } from 'react';
+import { getDatabase, ref, onValue } from 'firebase/database'; 
+import { initializeApp } from 'firebase/app';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './components/Home';
@@ -11,129 +13,43 @@ import Confirmation from './components/Confirmation';
 import AirlineDetails from './components/AirlineDetails';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
+const firebaseConfig = {
+  apiKey: "AIzaSyDLHEXG_ijWbVNmjJQM624-CUKMld1eOKQ",
+  authDomain: "airlinesproject-a6244.firebaseapp.com",
+  databaseURL: "https://airlinesproject-a6244-default-rtdb.firebaseio.com",
+  projectId: "airlinesproject-a6244",
+  storageBucket: "airlinesproject-a6244.firebasestorage.app",
+  messagingSenderId: "865220321934",
+  appId: "1:865220321934:web:e80d965860b47f4d025fdf",
+  measurementId: "G-2GEH730VKQ"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
 function App() {
-  const [reviews, setReviews] = useState([
-    {
-      airline: 'American Airlines',
-      cabinCrew: 4,
-      meals: 3,
-      seatComfort: 3,
-      entertainment: 4,
-      comments: 'Flight was very comfortable.',
-    },
-    {
-      airline: 'Delta Airlines',
-      cabinCrew: 5,
-      meals: 4,
-      seatComfort: 4,
-      entertainment: 3,
-      comments: 'Two nice short flights.',
-    },
-    {
-      airline: 'United Airlines',
-      cabinCrew: 3,
-      meals: 2,
-      seatComfort: 2,
-      entertainment: 3,
-      comments: 'Mediocre experience overall.',
-    },
-    {
-      airline: 'Southwest Airlines',
-      cabinCrew: 4,
-      meals: 3,
-      seatComfort: 4,
-      entertainment: 2,
-      comments: 'Affordable but limited in-flight entertainment.',
-    },
-    {
-      airline: 'Alaska Airlines',
-      cabinCrew: 5,
-      meals: 4,
-      seatComfort: 4,
-      entertainment: 4,
-      comments: 'Great customer service and smooth flights.',
-    },
-    {
-      airline: 'JetBlue Airlines',
-      cabinCrew: 4,
-      meals: 4,
-      seatComfort: 5,
-      entertainment: 5,
-      comments: 'Good comfort and in-flight entertainment!',
-    },
-    {
-      airline: 'Spirit Airlines',
-      cabinCrew: 2,
-      meals: 1,
-      seatComfort: 2,
-      entertainment: 1,
-      comments: 'Bare minimum service but cheap fares.',
-    },
-    {
-      airline: 'Frontier Airlines',
-      cabinCrew: 3,
-      meals: 2,
-      seatComfort: 2,
-      entertainment: 2,
-      comments: 'Low-cost option but lacks comfort/amenities.',
-    },
-    {
-      airline: 'Hawaiian Airlines',
-      cabinCrew: 5,
-      meals: 5,
-      seatComfort: 5,
-      entertainment: 4,
-      comments: 'Amazing experience! Perfect for vacation travel.',
-    },
-    {
-      airline: 'Allegiant Airlines',
-      cabinCrew: 3,
-      meals: 2,
-      seatComfort: 3,
-      entertainment: 1,
-      comments: 'Decent for the price but limited services.',
-    },
-    {
-      airline: 'Qatar Airways',
-      cabinCrew: 5,
-      meals: 5,
-      seatComfort: 5,
-      entertainment: 5,
-      comments: 'Exceptional service, highly recommended for long flights.',
-    },
-    {
-      airline: 'Emirates Airlines',
-      cabinCrew: 5,
-      meals: 5,
-      seatComfort: 5,
-      entertainment: 5,
-      comments: 'Luxury and comfort combined. Excellent.',
-    },
-    {
-      airline: 'Lufthansa',
-      cabinCrew: 4,
-      meals: 4,
-      seatComfort: 4,
-      entertainment: 4,
-      comments: 'Efficient service with great food and comfort.',
-    },
-    {
-      airline: 'British Airways',
-      cabinCrew: 4,
-      meals: 3,
-      seatComfort: 4,
-      entertainment: 4,
-      comments: 'Good experience with minor delays.',
-    },
-    {
-      airline: 'Air Canada',
-      cabinCrew: 4,
-      meals: 4,
-      seatComfort: 3,
-      entertainment: 4,
-      comments: 'Reliable flights with friendly staff.',
-    },
-  ]);
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const reviewsRef = ref(db, 'reviews');
+    const fetchReviews = async () => {
+      try {
+        setLoading(true);
+        onValue(reviewsRef, (snapshot) => {
+          const data = snapshot.val();
+          const reviewsArray = data ? Object.values(data) : [];
+          setReviews(reviewsArray);
+          setLoading(false);
+        });
+      } catch (error) {
+        console.error("Error fetching reviews:", error);
+        setLoading(false);
+      }
+    };
+
+    fetchReviews();
+  }, []);
 
   return (
     <Router>
@@ -141,10 +57,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/explore" element={<Explore />} />
-        {/* Pass reviews and setReviews to Browse component */}
-        <Route path="/browse" element={<Browse reviews={reviews} setReviews={setReviews} />} />
+        <Route path="/browse" element={<Browse reviews={reviews} loading={loading} />} />
         <Route path="/compare" element={<Compare />} />
-        {/* Pass setReviews to Upload component */}
         <Route path="/upload" element={<Upload setReviews={setReviews} />} />
         <Route path="/confirmation" element={<Confirmation />} />
         <Route path="/airline/:name" element={<AirlineDetails />} />
