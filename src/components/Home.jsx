@@ -1,7 +1,15 @@
 import React from 'react';
 import ControlledCarousel from './Carousel';
+import Questions from './Questions';
 
 function Home() {
+  const faqs = [
+    { question: "What is Airline Ratings?", answer: "Airline Ratings provides reviews for airlines worldwide." },
+    { question: "How do I use this website?", answer: "Browse ratings and testimonials to find the best airline for your needs." },
+    { question: "Can I leave a review for an airline?", answer: "Yes! You can submit reviews in the Upload Reviews tab." },
+    { question: "How do you rate airlines?", answer: "Ratings are based on multiple factors, including customer feedback and service quality." },
+  ];
+
   return (
     <main>
       <section className="front">
@@ -15,23 +23,8 @@ function Home() {
         <ControlledCarousel />
       </section>
 
-      {/* <section className="explore">
-        <h2>✈️ Explore ✈️</h2>
-        <section className="gridphoto">
-          <a href="/explore" className="linkhome">
-            <div className="photo-airlines">Browse Airlines</div>
-          </a>
-          <a href="/compare" className="linkhome">
-            <div className="photo-airports">Compare</div>
-          </a>
-          <a href="/browse" className="linkhome">
-            <div className="photo-cabin">Reviews</div>
-          </a>
-        </section>
-      </section> */}
-
       <section className="about">
-        <h2>About Airline Ratings</h2>
+        <h2 id="about-title">About Airline Ratings</h2>
         <div className="about-content">
           <div className="about-text">
             <p>
@@ -48,6 +41,32 @@ function Home() {
             <img src="/img/reviewpic.png" alt="Airlines" className="about-image" />
           </div>
         </div>
+      </section>
+
+      <section className="testimonials">
+        <h2>What Our Airline Raters Say</h2>
+        <div className="testimonials-grid">
+          <div className="testimonial-box">
+            <p>"Airline Ratings helped me find the perfect airline for my trip! Highly recommend."</p>
+            <span>- Mo K.</span>
+          </div>
+          <div className="testimonial-box">
+            <p>"I loved how easy it was to compare airlines. Great platform!"</p>
+            <span>- Josh L.</span>
+          </div>
+          <div className="testimonial-box">
+            <p>"The reviews gave me all the info I needed for a smooth journey."</p>
+            <span>- Amogh D.</span>
+          </div>
+          <div className="testimonial-box">
+            <p>"A must-use tool for anyone who flies regularly!"</p>
+            <span>- Josh A.</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="questions-section">
+        <Questions faqs={faqs} />
       </section>
     </main>
   );
