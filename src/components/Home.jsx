@@ -2,12 +2,14 @@ import React from 'react';
 import ControlledCarousel from './Carousel';
 import Questions from './Questions';
 
-
 function Home() {
   const faqs = [
     { question: "What is Airline Ratings?", answer: "Airline Ratings provides reviews for airlines worldwide." },
     { question: "How do I use this website?", answer: "Browse ratings and testimonials to find the best airline for your needs." },
+    { question: "Can I leave a review for an airline?", answer: "Yes! You can submit reviews in the Upload Reviews tab." },
+    { question: "How do you rate airlines?", answer: "Ratings are based on multiple factors, including customer feedback and service quality." },
   ];
+
   return (
     <main>
       <section className="front">
@@ -66,7 +68,6 @@ function Home() {
       <section className="questions-section">
         <Questions faqs={faqs} />
       </section>
-
     </main>
   );
 }

@@ -8,18 +8,18 @@ function Questions({ faqs }) {
   };
 
   return (
-    <div className="questions-section">
-      <h2>Frequently Asked Questions</h2>
-      <ul>
+    <div className="faq-container">
+      <h2 className="faq-title">Frequently Asked Questions</h2>
+      <div className="faq-items">
         {faqs.map((faq, index) => (
-          <li key={index} className="questions-item">
-            <button onClick={() => toggleFAQ(index)} className="questions-question">
+          <div key={index} className={`faq-item ${openIndex === index ? 'open' : ''}`}>
+            <button onClick={() => toggleFAQ(index)} className="faq-question">
               {faq.question}
             </button>
-            {openIndex === index && <p className="questions-answer">{faq.answer}</p>}
-          </li>
+            {openIndex === index && <p className="faq-answer">{faq.answer}</p>}
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
