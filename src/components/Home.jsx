@@ -1,7 +1,13 @@
 import React from 'react';
 import ControlledCarousel from './Carousel';
+import Questions from './Questions';
+
 
 function Home() {
+  const faqs = [
+    { question: "What is Airline Ratings?", answer: "Airline Ratings provides reviews for airlines worldwide." },
+    { question: "How do I use this website?", answer: "Browse ratings and testimonials to find the best airline for your needs." },
+  ];
   return (
     <main>
       <section className="front">
@@ -56,6 +62,11 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <section className="questions-section">
+        <Questions faqs={faqs} />
+      </section>
+
     </main>
   );
 }
