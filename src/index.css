@@ -95,10 +95,10 @@ nav {
 
 }
 
-/* #about-title {
+#about-title {
     color: #076a94;
     font-size: 28px; 
-} */
+}
 
 .hamburger {
     background: none;
@@ -696,9 +696,9 @@ footer {
     border-radius: 5px;
 }
 
-/* #root {
+#root {
     width: 100%;
-} */
+}
 
 .linkhome {
     color: white;
