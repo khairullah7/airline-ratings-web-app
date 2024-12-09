@@ -473,17 +473,21 @@ button {
 }
 
 button {
-    background-color: #0077B6;
-    color: white;
+    background-color: #ddd; 
+    color: #03045E; 
     cursor: pointer;
     border: none;
     width: 100%;
     max-width: 200px;
     margin: 0 auto;
+    border-radius: 5px; 
+    padding: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease; 
 }
 
 button:hover {
-    background-color: #03045E;
+    background-color: #0077B6; 
+    color: white; 
 }
 
 .star-rating {
