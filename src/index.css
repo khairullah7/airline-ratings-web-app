@@ -95,6 +95,11 @@ nav {
 
 }
 
+#about-title {
+    color: #076a94;
+    font-size: 28px; 
+}
+
 .hamburger {
     background: none;
     border: none;
@@ -772,4 +777,46 @@ footer {
     border: none;
     border-top: 2px solid #ccc;
 }  
+
+.testimonials {
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+  
+.testimonials h2 {
+    font-size: 28px;
+    color: #076a94;
+}
+  
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    max-width: 800px;
+    margin: 0 auto;
+    margin-top: 50px;
+}
+  
+.testimonial-box {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: left;
+}
+  
+.testimonial-box p {
+    font-style: italic;
+    margin-bottom: 10px;
+    color: #333;
+}
+  
+.testimonial-box span {
+    display: block;
+    text-align: right;
+    font-weight: bold;
+    color: #555;
+}
+  
   

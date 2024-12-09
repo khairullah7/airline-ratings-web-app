@@ -16,7 +16,7 @@ function Home() {
       </section>
 
       <section className="about">
-        <h2>About Airline Ratings</h2>
+        <h2 id="about-title">About Airline Ratings</h2>
         <div className="about-content">
           <div className="about-text">
             <p>
@@ -31,6 +31,28 @@ function Home() {
           </div>
           <div className="about-media">
             <img src="/img/reviewpic.png" alt="Airlines" className="about-image" />
+          </div>
+        </div>
+      </section>
+
+      <section className="testimonials">
+        <h2>What Our Airline Raters Say</h2>
+        <div className="testimonials-grid">
+          <div className="testimonial-box">
+            <p>"Airline Ratings helped me find the perfect airline for my trip! Highly recommend."</p>
+            <span>- Mo K.</span>
+          </div>
+          <div className="testimonial-box">
+            <p>"I loved how easy it was to compare airlines. Great platform!"</p>
+            <span>- Josh L.</span>
+          </div>
+          <div className="testimonial-box">
+            <p>"The reviews gave me all the info I needed for a smooth journey."</p>
+            <span>- Amogh D.</span>
+          </div>
+          <div className="testimonial-box">
+            <p>"A must-use tool for anyone who flies regularly!"</p>
+            <span>- Josh A.</span>
           </div>
         </div>
       </section>
