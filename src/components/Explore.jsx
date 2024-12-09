@@ -42,46 +42,47 @@ function Explore() {
     return matchesSearch && matchesFilters;
   });
 
-  return (
-    <main>
-      <div className="search-bar">
-        <label htmlFor="filter">Search:</label>
-        <input
-          type="text"
-          id="filter"
-          value={searchQuery}
-          onChange={handleSearchChange}
-          placeholder="Search by Name"
-        />
-      </div>
 
-      <div className="search-actions">
-        <Button
-          variant="outline-primary"
-          onClick={toggleFilters} 
-          className="filter-button"
-        >
-          <FaFilter className="filter-icon" />
-        </Button>
-      </div>
+   const airlineCards = filteredAirlines.length > 0 
+   ? filteredAirlines.map((airline, index) => (
+       <Link key={index} to={`/airline/${airline.name}`}>
+         <AirlineCard {...airline} />
+       </Link>
+     ))
+   : <p>No results</p>;
 
-      {showFilters && (
-        <ExploreFilter filters={filters} onFilterChange={handleFilterChange} /> 
-      )}
+ return (
+   <main>
+     <div className="search-bar">
+       <label htmlFor="filter">Search:</label>
+       <input
+         type="text"
+         id="filter"
+         value={searchQuery}
+         onChange={handleSearchChange}
+         placeholder="Search by Name"
+       />
+     </div>
 
-      <div className="card-container">
-        {filteredAirlines.length > 0 ? (
-          filteredAirlines.map((airline, index) => (
-            <Link key={index} to={`/airline/${airline.name}`}>
-              <AirlineCard {...airline} />
-            </Link>
-          ))
-        ) : (
-          <p>No results</p>
-        )}
-      </div>
-    </main>
-  );
+     <div className="search-actions">
+       <Button
+         variant="outline-primary"
+         onClick={toggleFilters} 
+         className="filter-button"
+       >
+         <FaFilter className="filter-icon" />
+       </Button>
+     </div>
+
+     {showFilters && (
+       <ExploreFilter filters={filters} onFilterChange={handleFilterChange} /> 
+     )}
+
+     <div className="card-container">
+       {airlineCards}
+     </div>
+   </main>
+ );
 }
 
 export default Explore;

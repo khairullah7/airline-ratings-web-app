@@ -26,18 +26,18 @@ function ExploreFilter({ filters, onFilterChange }) {
     ));
   };
 
+  const filterColumns = filters.categories.map((category, index) => (
+    <Col key={index}>
+      <h5>{category.name}</h5>
+      {renderFilterOptions(category.name, category.options)}
+    </Col>
+  ));
+
   return (
     <div className="filter-section">
       <h4>Filter Airlines</h4>
       <Form>
-        <Row>
-          {filters.categories.map((category, index) => (
-            <Col key={index}>
-              <h5>{category.name}</h5>
-              {renderFilterOptions(category.name, category.options)}
-            </Col>
-          ))}
-        </Row>
+        <Row>{filterColumns}</Row>
       </Form>
     </div>
   );
