@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import ReviewForm from './ReviewForm';
 import { getDatabase, ref, push } from 'firebase/database'; 
 
-function Upload({ setReviews }) {
+function Upload() {
   const [formData, setFormData] = useState({
     airline: '',
     cabinCrew: '',
@@ -19,15 +19,18 @@ function Upload({ setReviews }) {
     const db = getDatabase();
     const reviewsRef = ref(db, 'reviews');
     push(reviewsRef, newReview)
+      .then(() => {
+        console.log('Review added successfully');
+      })
       .catch((error) => {
-        console.error('Error saving review:', error);
-        alert('There was an error saving your review. Please try again later.');
+        console.error('Error adding review:', error);
       });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    // Check if all fields are filled in
     if (
       !formData.airline.trim() ||
       !formData.cabinCrew ||
@@ -48,8 +51,6 @@ function Upload({ setReviews }) {
     };
 
     saveReviewToFirebase(newReview);
-
-    setReviews((prevReviews) => [...prevReviews, newReview]);
 
     setFormData({
       airline: '',
